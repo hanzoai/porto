@@ -8,7 +8,7 @@ import (
 	"sync"
 
 	"github.com/effective-security/porto/restserver"
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
 // Config configures the ZAP-native zip server.
@@ -58,12 +58,12 @@ func (s *Server) AddService(svc restserver.Service) {
 // RegisterOperation binds a typed operation with generic input and output.
 // It automatically exposes the operation across REST, ZAP RPC, and MCP tools.
 func RegisterOperation[I, O any](s *Server, path string, fn func(context.Context, *I) (*O, error)) {
-	zip.Post(s.app, path, fn)
+	s.app.Post(path, fn)
 }
 
 // RegisterGet binds a typed GET operation with generic input and output.
 func RegisterGet[I, O any](s *Server, path string, fn func(context.Context, *I) (*O, error)) {
-	zip.Get(s.app, path, fn)
+	s.app.Get(path, fn)
 }
 
 // Start boots the server listeners.
